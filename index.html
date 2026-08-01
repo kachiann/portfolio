@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Onyekachi Emenike, PhD — Data Engineer & ML/AI Practitioner</title>
+<meta name="description" content="Onyekachi Emenike, PhD — Data Engineer & ML/AI Practitioner building production-grade ELT pipelines and end-to-end ML systems." />
+
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="icon" type="image/png" href="favicon.png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://kachiann.github.io/portfolio/" />
+<meta property="og:title" content="Onyekachi Emenike, PhD — Data Engineer & ML/AI Practitioner" />
+<meta property="og:description" content="I build data pipelines & ML systems that turn raw data into decisions. PhD in Computational Mathematics, based in Frankfurt, Germany." />
+<meta property="og:image" content="https://kachiann.github.io/portfolio/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Onyekachi Emenike, PhD — Data Engineer & ML/AI Practitioner" />
+<meta name="twitter:description" content="I build data pipelines & ML systems that turn raw data into decisions." />
+<meta name="twitter:image" content="https://kachiann.github.io/portfolio/og-image.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0e14;
+    --bg-alt:#0d1220;
+    --surface:#111826;
+    --surface-2:#161f30;
+    --border:#1f2937;
+    --text:#e6ebf1;
+    --text-dim:#94a3b8;
+    --text-faint:#5b6a80;
+    --accent:#5eead4;
+    --accent-2:#60a5fa;
+    --accent-soft:rgba(94,234,212,0.12);
+    --danger:#f87171;
+    --radius:10px;
+    --maxw:1120px;
+    --mono:'JetBrains Mono', monospace;
+    --sans:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(circle at 15% 0%, rgba(94,234,212,0.07), transparent 40%),
+      radial-gradient(circle at 85% 10%, rgba(96,165,250,0.06), transparent 40%),
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size:auto, auto, 48px 48px, 48px 48px;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  section{padding:110px 24px;}
+  .wrap{max-width:var(--maxw); margin:0 auto;}
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--accent);
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{content:''; width:24px; height:1px; background:var(--accent);}
+  h1,h2,h3{font-weight:700; letter-spacing:-0.02em;}
+  h2{font-size:clamp(28px,4vw,38px); margin-bottom:16px;}
+  .section-intro{color:var(--text-dim); max-width:620px; margin-bottom:56px; font-size:16px;}
+  .mono{font-family:var(--mono);}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:var(--mono); font-size:14px; font-weight:500;
+    padding:13px 24px; border-radius:8px; border:1px solid transparent;
+    cursor:pointer; transition:all 0.2s ease;
+  }
+  .btn-primary{background:var(--accent); color:#04140f;}
+  .btn-primary:hover{background:#7cf0dc; transform:translateY(-1px);}
+  .btn-ghost{border-color:var(--border); color:var(--text);}
+  .btn-ghost:hover{border-color:var(--accent); color:var(--accent);}
+
+  /* NAV */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(10,14,20,0.75);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+  }
+  nav{
+    max-width:var(--maxw); margin:0 auto; padding:18px 24px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .logo{font-family:var(--mono); font-weight:700; font-size:18px; color:var(--text);}
+  .logo span{color:var(--accent);}
+  .nav-links{display:flex; align-items:center; gap:28px; list-style:none;}
+  .nav-links a{font-size:14px; color:var(--text-dim); transition:color 0.2s;}
+  .nav-links a:hover{color:var(--accent);}
+  .nav-cta{display:flex; align-items:center; gap:14px;}
+  .menu-toggle{display:none; background:none; border:none; color:var(--text); font-size:22px; cursor:pointer;}
+  @media (max-width:900px){
+    .nav-links{
+      position:fixed; top:64px; left:0; right:0; bottom:0;
+      background:var(--bg-alt); flex-direction:column; justify-content:flex-start;
+      padding:40px 24px; gap:28px; transform:translateX(100%);
+      transition:transform 0.3s ease; border-top:1px solid var(--border);
+    }
+    .nav-links.open{transform:translateX(0);}
+    .nav-links a{font-size:18px;}
+    .menu-toggle{display:block;}
+    .nav-cta .btn-primary{display:none;}
+  }
+
+  /* HERO */
+  .hero{padding:190px 24px 120px; position:relative;}
+  .hero-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:60px; align-items:center;}
+  .hero h1{font-size:clamp(36px,5.4vw,58px); line-height:1.1; margin-bottom:20px;}
+  .hero h1 .highlight{
+    background:linear-gradient(90deg, var(--accent), var(--accent-2));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero p.lead{font-size:18px; color:var(--text-dim); max-width:540px; margin-bottom:34px;}
+  .hero-actions{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:44px;}
+  .hero-socials{display:flex; gap:18px;}
+  .hero-socials a{
+    height:38px; padding:0 14px; border:1px solid var(--border); border-radius:8px;
+    display:flex; align-items:center; justify-content:center; color:var(--text-dim);
+    font-family:var(--mono); font-size:13px; transition:all 0.2s;
+  }
+  .hero-socials a:hover{border-color:var(--accent); color:var(--accent); transform:translateY(-2px);}
+  .hero-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+    padding:24px; font-family:var(--mono); font-size:13px; color:var(--text-dim);
+    box-shadow:0 20px 60px rgba(0,0,0,0.4);
+  }
+  .hero-card .dots{display:flex; gap:6px; margin-bottom:16px;}
+  .hero-card .dots span{width:10px; height:10px; border-radius:50%; background:var(--border);}
+  .hero-card .dots span:nth-child(1){background:#f87171;}
+  .hero-card .dots span:nth-child(2){background:#fbbf24;}
+  .hero-card .dots span:nth-child(3){background:#34d399;}
+  .hero-card .line{margin:4px 0; white-space:pre-wrap;}
+  .hero-card .key{color:var(--accent-2);}
+  .hero-card .str{color:var(--accent);}
+  .hero-card .com{color:var(--text-faint);}
+  .stats-row{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:60px;}
+  .stat{border-top:1px solid var(--border); padding-top:14px;}
+  .stat .num{font-family:var(--mono); font-size:26px; font-weight:700; color:var(--accent);}
+  .stat .label{font-size:13px; color:var(--text-dim); margin-top:4px;}
+
+  /* ABOUT */
+  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:60px;}
+  .about-grid p{color:var(--text-dim); margin-bottom:16px; font-size:16px;}
+  .facts{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:28px;}
+  .facts dt{font-family:var(--mono); font-size:12px; color:var(--accent); text-transform:uppercase; letter-spacing:0.06em; margin-top:18px;}
+  .facts dt:first-child{margin-top:0;}
+  .facts dd{color:var(--text); font-size:15px; margin-top:4px;}
+
+  /* SKILLS */
+  .skills-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:24px;}
+  .skill-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:26px;}
+  .skill-card h3{font-size:14.5px; font-family:var(--mono); color:var(--accent); margin-bottom:16px; text-transform:uppercase; letter-spacing:0.04em;}
+  .tags{display:flex; flex-wrap:wrap; gap:8px;}
+  .tag{
+    font-family:var(--mono); font-size:12.5px; padding:6px 12px; border-radius:6px;
+    background:var(--surface-2); border:1px solid var(--border); color:var(--text-dim);
+  }
+
+  /* PROJECTS */
+  .projects-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:24px;}
+  .project-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+    padding:28px; display:flex; flex-direction:column; transition:border-color 0.2s, transform 0.2s;
+  }
+  .project-card:hover{border-color:var(--accent); transform:translateY(-3px);}
+  .project-top{display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;}
+  .project-icon{
+    width:42px; height:42px; border-radius:8px; background:var(--accent-soft);
+    display:flex; align-items:center; justify-content:center; color:var(--accent); font-family:var(--mono); font-weight:700; font-size:12px;
+  }
+  .project-links{display:flex; gap:12px;}
+  .project-links a{color:var(--text-dim); font-size:13px; font-family:var(--mono);}
+  .project-links a:hover{color:var(--accent);}
+  .project-card h3{font-size:19px; margin-bottom:10px;}
+  .project-card p{color:var(--text-dim); font-size:14.5px; margin-bottom:16px; flex-grow:1;}
+  .project-metric{
+    font-family:var(--mono); font-size:13px; color:var(--accent); margin-bottom:16px;
+    border-left:2px solid var(--accent); padding-left:10px;
+  }
+
+  /* EXPERIENCE */
+  .timeline{position:relative; padding-left:32px; border-left:1px solid var(--border);}
+  .timeline-item{position:relative; padding-bottom:44px;}
+  .timeline-item:last-child{padding-bottom:0;}
+  .timeline-item::before{
+    content:''; position:absolute; left:-37px; top:4px; width:12px; height:12px;
+    border-radius:50%; background:var(--bg); border:2px solid var(--accent);
+  }
+  .timeline-date{font-family:var(--mono); font-size:13px; color:var(--accent); margin-bottom:6px;}
+  .timeline-item h3{font-size:18px; margin-bottom:4px;}
+  .timeline-item .org{color:var(--text-dim); font-size:14px; margin-bottom:10px;}
+  .timeline-item ul{padding-left:18px; color:var(--text-dim); font-size:14.5px;}
+  .timeline-item li{margin-bottom:6px;}
+  .timeline-note{
+    font-family:var(--mono); font-size:13px; color:var(--text-faint);
+    margin-top:8px; font-style:italic;
+  }
+
+  /* CERTS / EDUCATION */
+  .cred-group{margin-bottom:40px;}
+  .cred-group:last-child{margin-bottom:0;}
+  .cred-group h3{font-family:var(--mono); font-size:14px; color:var(--accent); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:20px;}
+  .certs-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:18px;}
+  .cert-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px;}
+  .cert-card .cert-org{font-family:var(--mono); font-size:12px; color:var(--accent-2); text-transform:uppercase; letter-spacing:0.05em;}
+  .cert-card h3{font-size:15.5px; margin:8px 0 4px; font-family:var(--sans); text-transform:none; letter-spacing:0; color:var(--text);}
+  .cert-card .cert-date{color:var(--text-faint); font-size:13px;}
+
+  /* WRITING */
+  .writing-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .post-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:26px; transition:border-color 0.2s; display:flex; flex-direction:column;}
+  .post-card:hover{border-color:var(--accent);}
+  .post-tag{font-family:var(--mono); font-size:12px; color:var(--accent-2);}
+  .post-card h3{font-size:16.5px; margin:10px 0 10px; flex-grow:1;}
+  .post-card p{color:var(--text-dim); font-size:13.5px; margin-bottom:16px;}
+  .post-read{font-family:var(--mono); font-size:13px; color:var(--accent);}
+
+  /* CONTACT */
+  .contact-box{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+    padding:56px; text-align:center;
+  }
+  .contact-box h2{margin-bottom:14px;}
+  .contact-box p{color:var(--text-dim); max-width:480px; margin:0 auto 32px;}
+  .contact-actions{display:flex; justify-content:center; gap:16px; flex-wrap:wrap; margin-bottom:36px;}
+  .contact-socials{display:flex; justify-content:center; gap:22px; flex-wrap:wrap;}
+  .contact-socials a{color:var(--text-dim); font-family:var(--mono); font-size:14px;}
+  .contact-socials a:hover{color:var(--accent);}
+
+  footer{border-top:1px solid var(--border); padding:32px 24px; text-align:center; color:var(--text-faint); font-size:13px; font-family:var(--mono);}
+
+  .fade-in{opacity:0; transform:translateY(18px); transition:opacity 0.6s ease, transform 0.6s ease;}
+  .fade-in.visible{opacity:1; transform:translateY(0);}
+
+  @media (max-width:860px){
+    .hero-grid, .about-grid{grid-template-columns:1fr;}
+    .hero{padding-top:150px;}
+    .projects-grid{grid-template-columns:1fr;}
+    .writing-grid{grid-template-columns:1fr;}
+    .stats-row{grid-template-columns:1fr 1fr;}
+    section{padding:80px 20px;}
+    .contact-box{padding:36px 22px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#top" class="logo">kachi<span>ann</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#credentials">Credentials</a></li>
+      <li><a href="#writing">Writing</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="Onyekachi_Emenike_CV.pdf" class="btn btn-primary" download>Résumé ↓</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Data Engineer & ML/AI Practitioner · PhD</div>
+        <h1>I build <span class="highlight">data pipelines & ML systems</span> that turn raw data into decisions.</h1>
+        <p class="lead">Hi, I'm Onyekachi (Kachi) Emenike — a data engineer and analytics professional with a PhD in Computational Mathematics. I design cloud-native ELT pipelines and end-to-end ML systems, from layered data warehouses to deployed, monitored models.</p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="Onyekachi_Emenike_CV.pdf" class="btn btn-ghost" download>Download Résumé</a>
+        </div>
+        <div class="hero-socials">
+          <a href="https://github.com/kachiann" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/onyekachi-osisiogu/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:kachi.emenike12@gmail.com">Email</a>
+          <a href="https://medium.com/@kachiann" target="_blank" rel="noopener">Medium</a>
+        </div>
+        <div class="stats-row">
+          <div class="stat"><div class="num">PhD</div><div class="label">Computational Mathematics</div></div>
+          <div class="stat"><div class="num">4</div><div class="label">peer-reviewed publications</div></div>
+          <div class="stat"><div class="num">240+</div><div class="label">students taught & mentored</div></div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <div class="line"><span class="com">// profile.json</span></div>
+        <div class="line">{</div>
+        <div class="line">&nbsp;&nbsp;<span class="key">"name"</span>: <span class="str">"Onyekachi Emenike, PhD"</span>,</div>
+        <div class="line">&nbsp;&nbsp;<span class="key">"role"</span>: <span class="str">"Data Engineer & ML/AI Practitioner"</span>,</div>
+        <div class="line">&nbsp;&nbsp;<span class="key">"stack"</span>: [<span class="str">"Python"</span>, <span class="str">"SQL"</span>,</div>
+        <div class="line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"dbt"</span>, <span class="str">"GCP"</span>, <span class="str">"BigQuery"</span>],</div>
+        <div class="line">&nbsp;&nbsp;<span class="key">"focus"</span>: [<span class="str">"ELT pipelines"</span>,</div>
+        <div class="line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"MLOps"</span>, <span class="str">"time-series & forecasting"</span>],</div>
+        <div class="line">&nbsp;&nbsp;<span class="key">"based_in"</span>: <span class="str">"Frankfurt, Germany"</span>,</div>
+        <div class="line">&nbsp;&nbsp;<span class="key">"status"</span>: <span class="str">"teaching + building 🚀"</span></div>
+        <div class="line">}</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap fade-in">
+      <div class="eyebrow">About</div>
+      <div class="about-grid">
+        <div>
+          <h2>Rigor from research, applied to data & ML systems.</h2>
+          <p>I'm a data engineer and analytics professional with a PhD in Computational Mathematics and hands-on experience designing layered data warehouse architectures, complex SQL transformations, and production-grade ELT pipelines. I've worked across the full stack — from raw ingestion through staging to analytics-ready marts — translating business requirements into clean, well-documented, reproducible data models.</p>
+          <p>My background is in computational research: several years building high-performance numerical algorithms and simulation software in international academic collaborations across the US, Austria, and Belgium. That's shaped how I approach rigor, reproducibility, and testing in data and ML systems today.</p>
+          <p>I currently lecture in Data Analytics & Machine Learning at the graduate level in Berlin, and write on Medium about applied data science and ML.</p>
+        </div>
+        <dl class="facts">
+          <dt>Location</dt><dd>Frankfurt, Germany · EU Work Authorisation</dd>
+          <dt>Focus areas</dt><dd>Data engineering, ML/AI systems, analytics engineering</dd>
+          <dt>Currently</dt><dd>Lecturer — Data Analytics & ML (MSc), Berlin School of Business & Innovation</dd>
+          <dt>Available for</dt><dd>Full-time roles, contract & consulting work</dd>
+          <dt>Education</dt><dd>PhD Computational Mathematics, Johannes Kepler University</dd>
+          <dt>Languages</dt><dd>English (Fluent), German (A2, actively improving)</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap fade-in">
+      <div class="eyebrow">Skills</div>
+      <h2>Technical toolkit</h2>
+      <p class="section-intro">A blend of data modelling, ML engineering, and the cloud infrastructure needed to run it all reliably in production.</p>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3>Data Modelling & Warehousing</h3>
+          <div class="tags">
+            <span class="tag">SQL</span><span class="tag">Layered warehouse design</span>
+            <span class="tag">dbt</span><span class="tag">Data quality & testing</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Programming</h3>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">SQL</span><span class="tag">R</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Cloud & Platforms</h3>
+          <div class="tags">
+            <span class="tag">GCP (BigQuery, GCS)</span><span class="tag">DuckDB</span><span class="tag">Cloud data warehouses</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Orchestration & Infra</h3>
+          <div class="tags">
+            <span class="tag">Airflow</span><span class="tag">Prefect</span><span class="tag">Bruin</span>
+            <span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">Terraform</span>
+            <span class="tag">GitHub Actions (CI/CD)</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Visualisation & Reporting</h3>
+          <div class="tags">
+            <span class="tag">Streamlit</span><span class="tag">Plotly</span><span class="tag">Power BI</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>MLOps</h3>
+          <div class="tags">
+            <span class="tag">MLflow</span><span class="tag">Evidently</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="wrap fade-in">
+      <div class="eyebrow">Projects</div>
+      <h2>Selected work</h2>
+      <p class="section-intro">Real-world data and ML systems built end-to-end — from ingestion to warehouse to deployed insight.</p>
+      <div class="projects-grid">
+
+        <div class="project-card">
+          <div class="project-top">
+            <div class="project-icon">MHA</div>
+            <div class="project-links"><a href="https://github.com/kachiann/maternal-health-ai-assistant" target="_blank">GitHub ↗</a><a href="https://maternal-health-ai-assistant.streamlit.app/" target="_blank">Live app ↗</a></div>
+          </div>
+          <h3>Maternal Health AI Assistant</h3>
+          <p>Agentic RAG application answering breastfeeding and infant-care questions by combining semantic search over WHO/AAP/NHS/CDC guidelines with live tool-use — a LangChain agent autonomously decides whether to answer from retrieved context, query the USDA FoodData Central API for real-time nutrition data, or consult the guideline store.</p>
+          <div class="project-metric">Agentic tool-use · RAG over medical guidelines · live nutrient lookups</div>
+          <div class="tags"><span class="tag">LangChain</span><span class="tag">OpenAI GPT-4o</span><span class="tag">FAISS</span><span class="tag">HuggingFace</span><span class="tag">Streamlit</span></div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-top">
+            <div class="project-icon">NRM</div>
+            <div class="project-links"><a href="https://github.com/kachiann/nourishmama" target="_blank">GitHub ↗</a><a href="https://nourishmama-u.streamlit.app/" target="_blank">Live app ↗</a></div>
+          </div>
+          <h3>NourishMama — Cloud-Native ELT & Data Warehouse</h3>
+          <p>Architected a cloud-native ELT pipeline on GCP using Terraform for infrastructure-as-code and Bruin for batch orchestration, ingesting 8,000+ external records into a layered warehouse (raw, staging, marts, reports) — the same modelling pattern dbt is built around. Designed mart-level transformations powering an interactive Streamlit dashboard surfacing nutrition insights for nursing mothers and babies under 1 year.</p>
+          <div class="project-metric">8,000+ records · raw → staging → marts → reports</div>
+          <div class="tags"><span class="tag">Python</span><span class="tag">GCP (GCS + BigQuery)</span><span class="tag">Terraform</span><span class="tag">Bruin</span><span class="tag">Streamlit</span></div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-top">
+            <div class="project-icon">CBK</div>
+            <div class="project-links"><a href="https://github.com/kachiann/Citi-Bike-Analytics-Pipeline" target="_blank">GitHub ↗</a></div>
+          </div>
+          <h3>Citi Bike Analytics Platform</h3>
+          <p>Production-style ELT analytics platform processing 44M+ NYC Citi Bike trips (2024) into a partitioned, clustered BigQuery warehouse using a layered raw → staging → marts architecture mirroring enterprise cloud ELT and analytics-engineering practice. Modelled time-series tables tracking daily KPIs, 7-day moving averages, monthly trends, and categorical splits for stakeholder-facing reporting.</p>
+          <div class="project-metric">44M+ trips processed · partitioned & clustered warehouse</div>
+          <div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">DuckDB</span><span class="tag">BigQuery</span><span class="tag">Streamlit</span></div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-top">
+            <div class="project-icon">HPP</div>
+            <div class="project-links"><a href="https://github.com/kachiann/immo-preisrechner-rlp_de" target="_blank">GitHub ↗</a><a href="https://medium.com/@kachiann/building-a-house-price-predictor-for-rhineland-palatinate-germany-193cee213c9b" target="_blank">Write-up ↗</a></div>
+          </div>
+          <h3>House Price Predictor — Rhineland-Palatinate</h3>
+          <p>End-to-end ML pipeline for 3,800+ regional real estate listings: designed a local SQLite schema from scratch, ran full EDA and feature engineering, and trained an XGBoost model. Shipped as an interactive Streamlit app with SHAP explainability and an LLM-powered chat assistant.</p>
+          <div class="project-metric">3,800+ listings · R² 0.75 · SHAP explainability + LLM chat assistant</div>
+          <div class="tags"><span class="tag">Python</span><span class="tag">SQLite</span><span class="tag">XGBoost</span><span class="tag">Streamlit</span><span class="tag">MLflow</span><span class="tag">Plotly</span></div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-top">
+            <div class="project-icon">MLO</div>
+            <div class="project-links"><a href="https://github.com/kachiann/project-mlops" target="_blank">GitHub ↗</a></div>
+          </div>
+          <h3>End-to-End MLOps Pipeline — Demand Forecasting</h3>
+          <p>Engineered a full pipeline from raw data ingestion through modelling to deployment, with orchestration (Prefect), CI/CD (GitHub Actions), containerisation (Docker/Kubernetes), and automated data/model drift monitoring (Evidently).</p>
+          <div class="project-metric">Automated retraining · continuous drift monitoring</div>
+          <div class="tags"><span class="tag">Python</span><span class="tag">MLflow</span><span class="tag">Prefect</span><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">GitHub Actions</span><span class="tag">Evidently</span></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="wrap fade-in">
+      <div class="eyebrow">Experience</div>
+      <h2>Where I've worked</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">Oct 2024 — Jul 2026</div>
+          <h3>Lecturer — Data Analytics & Machine Learning (MSc)</h3>
+          <div class="org">Berlin School of Business & Innovation · Berlin, Germany</div>
+          <ul>
+            <li>Designed and delivered graduate curriculum in applied statistics, machine learning, and data pipeline engineering, requiring students to build end-to-end analytical pipelines using Python, SQL, and cloud tools.</li>
+            <li>Mentored students on reproducible workflow design, data modelling, and communicating quantitative results clearly to non-technical stakeholders.</li>
+          </ul>
+          <div class="timeline-note">Career break — international relocation from the United States to Germany (Aug 2023 – Oct 2024)</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">Aug 2022 — Aug 2023</div>
+          <h3>Senior Research Associate / Visiting Assistant Professor</h3>
+          <div class="org">Illinois Institute of Technology (IIT) · Chicago, USA</div>
+          <ul>
+            <li>Developed modular, reusable Python components for numerical simulation workflows, emphasising portability and code quality across an international collaboration.</li>
+            <li>Taught undergraduate Calculus to classes of 40+ students; designed and graded assessments.</li>
+          </ul>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">Dec 2018 — Jul 2022</div>
+          <h3>Research Scientist</h3>
+          <div class="org">Johann Radon Institute for Computational and Applied Mathematics (RICAM) · Linz, Austria</div>
+          <ul>
+            <li>Built high-performance numerical algorithms in Python and MATLAB as part of an international research collaboration (Belgium, Austria, US), resulting in 4 peer-reviewed journal publications.</li>
+            <li>Served as teaching assistant for Mathematics for AI I, II & III at Johannes Kepler University, supporting 100+ students per course.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREDENTIALS -->
+  <section id="credentials">
+    <div class="wrap fade-in">
+      <div class="eyebrow">Credentials</div>
+      <h2>Education, certifications & awards</h2>
+
+      <div class="cred-group">
+        <h3>Education</h3>
+        <div class="certs-grid">
+          <div class="cert-card">
+            <div class="cert-org">WorldQuant University</div>
+            <h3>MSc Financial Engineering (Part-time)</h3>
+            <div class="cert-date">2024 — Ongoing</div>
+          </div>
+          <div class="cert-card">
+            <div class="cert-org">Johannes Kepler University, Austria</div>
+            <h3>PhD Computational Mathematics</h3>
+            <div class="cert-date">2019 — 2022</div>
+          </div>
+          <div class="cert-card">
+            <div class="cert-org">African University of Science & Technology, Nigeria</div>
+            <h3>MSc Mathematics</h3>
+            <div class="cert-date">2016 — 2017</div>
+          </div>
+          <div class="cert-card">
+            <div class="cert-org">Ebonyi State University, Nigeria</div>
+            <h3>BSc Industrial Mathematics & Computer Science</h3>
+            <div class="cert-date">2010 — 2014</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cred-group">
+        <h3>Certifications & Awards</h3>
+        <div class="certs-grid">
+          <div class="cert-card">
+            <div class="cert-org">DataTalksClub</div>
+            <h3>Data Engineering Zoomcamp (dbt, orchestration & analytics engineering)</h3>
+            <div class="cert-date">2026</div>
+          </div>
+          <div class="cert-card">
+            <div class="cert-org">MIT Institute for IDSS</div>
+            <h3>First Place, Data Science & Machine Learning Hackathon</h3>
+            <div class="cert-date">2024</div>
+          </div>
+          <div class="cert-card">
+            <div class="cert-org">DataTalksClub</div>
+            <h3>MLOps Zoomcamp</h3>
+            <div class="cert-date">2024</div>
+          </div>
+          <div class="cert-card">
+            <div class="cert-org">Johannes Kepler University, Linz</div>
+            <h3>Special Prize Zonta Award</h3>
+            <div class="cert-date">2021</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WRITING -->
+  <section id="writing">
+    <div class="wrap fade-in">
+      <div class="eyebrow">Writing</div>
+      <h2>Notes on applied data science & ML</h2>
+      <p class="section-intro">Selected posts from my Medium blog on data engineering, ML, and applied statistics.</p>
+      <div class="writing-grid">
+        <div class="post-card">
+          <div class="post-tag">Machine Learning</div>
+          <h3>Building a House Price Predictor for Rhineland-Palatinate, Germany — Part 1: Data Collection & EDA</h3>
+          <p>Kicking off an end-to-end ML project: sourcing regional real estate data and exploring it before modelling.</p>
+          <a href="https://medium.com/@kachiann/building-a-house-price-predictor-for-rhineland-palatinate-germany-193cee213c9b" class="post-read" target="_blank">Read article →</a>
+        </div>
+        <div class="post-card">
+          <div class="post-tag">LLMs & RAG</div>
+          <h3>Build an Intelligent Chatbot the Easy Way: A Step-by-Step Guide to LLM + RAG</h3>
+          <p>A practical walkthrough of building a retrieval-augmented chatbot, from architecture to implementation.</p>
+          <a href="https://medium.com/@kachiann/build-an-intelligent-chatbot-the-easy-way-7034bc1f99de" class="post-read" target="_blank">Read article →</a>
+        </div>
+        <div class="post-card">
+          <div class="post-tag">Statistics</div>
+          <h3>Understanding Principal Component Analysis: Two Perspectives on Dimensionality Reduction</h3>
+          <p>Breaking down PCA from two complementary angles to build real intuition for dimensionality reduction.</p>
+          <a href="https://medium.com/@kachiann/understanding-principal-component-analysis-two-perspectives-on-dimensionality-reduction-6dbc9335787b" class="post-read" target="_blank">Read article →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap fade-in">
+      <div class="contact-box">
+        <div class="eyebrow" style="justify-content:center;">Contact</div>
+        <h2>Let's build something.</h2>
+        <p>Open to full-time roles, contract work, and interesting collaborations in data engineering and AI/ML. I usually reply within a day or two.</p>
+        <div class="contact-actions">
+          <a href="mailto:kachi.emenike12@gmail.com" class="btn btn-primary">Email me</a>
+          <a href="Onyekachi_Emenike_CV.pdf" class="btn btn-ghost" download>Download Résumé</a>
+        </div>
+        <div class="contact-socials">
+          <a href="https://github.com/kachiann" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/onyekachi-osisiogu/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://medium.com/@kachiann" target="_blank" rel="noopener">Medium</a>
+          <a href="mailto:kachi.emenike12@gmail.com">kachi.emenike12@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 Onyekachi Emenike · Frankfurt, Germany · <a href="https://kachiann.github.io/" target="_blank" style="color:var(--accent);">Academic site & publications ↗</a>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // Scroll fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
